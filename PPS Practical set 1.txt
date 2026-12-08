@@ -1,0 +1,244 @@
+PPS Practical – C Language
+Practical Set 1 (Basics)
+Q1. Write a program to print HELLO FRIENDS!
+Program:
+
+#include <stdio.h>
+
+int main()
+{
+    printf("HELLO FRIENDS!");
+    return 0;
+}
+
+Output:
+
+HELLO FRIENDS!
+
+
+Q2. Addition, Subtraction, Multiplication, Division and Modulo of two numbers.
+Program:
+
+#include <stdio.h>
+
+int main()
+{
+    int a, b;
+
+    printf("Enter two numbers: ");
+    scanf("%d%d", &a, &b);
+
+    printf("Addition = %d\n", a + b);
+    printf("Subtraction = %d\n", a - b);
+    printf("Multiplication = %d\n", a * b);
+    printf("Division = %d\n", a / b);
+    printf("Modulo = %d\n", a % b);
+
+    return 0;
+}
+
+Output:
+
+Enter two numbers: 20 5
+Addition = 25
+Subtraction = 15
+Multiplication = 100
+Division = 4
+Modulo = 0
+
+
+Q3. Calculate area of circle using symbolic constant.
+Program:
+
+#include <stdio.h>
+#define PI 3.14
+
+int main()
+{
+    float r, area;
+
+    printf("Enter radius: ");
+    scanf("%f", &r);
+
+    area = PI * r * r;
+
+    printf("Area of circle = %.2f", area);
+
+    return 0;
+}
+
+Output:
+
+Enter radius: 5
+Area of circle = 78.50
+
+
+Q4. Convert days into months and days.
+Program:
+
+#include <stdio.h>
+
+int main()
+{
+    int days, months, rem_days;
+
+    printf("Enter number of days: ");
+    scanf("%d", &days);
+
+    months = days / 30;
+    rem_days = days % 30;
+
+    printf("Months = %d\n", months);
+    printf("Days = %d", rem_days);
+
+    return 0;
+}
+
+Output:
+
+Enter number of days: 65
+Months = 2
+Days = 5
+
+
+Q5. Calculate summation of three digits of a given 3-digit number.
+Program:
+
+#include <stdio.h>
+
+int main()
+{
+    int n, a, b, c, sum;
+
+    printf("Enter a three digit number: ");
+    scanf("%d", &n);
+
+    a = n / 100;
+    b = (n / 10) % 10;
+    c = n % 10;
+
+    sum = a + b + c;
+
+    printf("Sum of digits = %d", sum);
+
+    return 0;
+}
+
+Output:
+
+Enter a three digit number: 123
+Sum of digits = 6
+Q6. Demonstrate enumerated data type.
+Program:
+
+#include <stdio.h>
+
+enum week
+{
+    Monday, Tuesday, Wednesday,
+    Thursday, Friday, Saturday, Sunday
+};
+
+int main()
+{
+    enum week day;
+
+    day = Wednesday;
+
+    printf("Value of Monday = %d\n", Monday);
+    printf("Value of Tuesday = %d\n", Tuesday);
+    printf("Value of Wednesday = %d", day);
+
+    return 0;
+}
+
+Output:
+
+Value of Monday = 0
+Value of Tuesday = 1
+Value of Wednesday = 2
+
+
+Q7. Compute Fahrenheit from Centigrade.
+Program:
+
+#include <stdio.h>
+
+int main()
+{
+    float c, f;
+
+    printf("Enter temperature in Centigrade: ");
+    scanf("%f", &c);
+
+    f = (c * 9 / 5) + 32;
+
+    printf("Temperature in Fahrenheit = %.2f", f);
+
+    return 0;
+}
+
+Output:
+
+Enter temperature in Centigrade: 100
+Temperature in Fahrenheit = 212.00
+
+
+Q8. Calculate Simple Interest.
+Program:
+
+#include <stdio.h>
+
+int main()
+{
+    float p, r, t, si;
+
+    printf("Enter principal, rate and time: ");
+    scanf("%f%f%f", &p, &r, &t);
+
+    si = (p * r * t) / 100;
+
+    printf("Simple Interest = %.2f", si);
+
+    return 0;
+}
+
+Output:
+
+Enter principal, rate and time: 1000 5 2
+Simple Interest = 100.00
+
+
+Q9. Separate Rupees and Paise from decimal price.
+Program:
+
+#include <stdio.h>
+
+int main()
+{
+    float price;
+    int rupees, paise;
+
+    printf("Enter price: ");
+    scanf("%f", &price);
+
+    rupees = (int)price;
+    paise = (int)((price - rupees) * 100 + 0.5);
+
+    if (paise == 100)
+    {
+        rupees++;
+        paise = 0;
+    }
+
+    printf("Rupees = %d\n", rupees);
+    printf("Paise = %d", paise);
+
+    return 0;
+}
+
+Output:
+
+Enter price: 12.50
+Rupees = 12
+Paise = 50

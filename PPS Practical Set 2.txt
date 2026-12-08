@@ -1,0 +1,484 @@
+Practical Set 2 (Control Structures)
+
+Q1. Find largest of three numbers using Nested If-Else.
+Program:
+
+#include <stdio.h>
+
+int main()
+{
+    int a, b, c;
+
+    printf("Enter three numbers: ");
+    scanf("%d%d%d", &a, &b, &c);
+
+    if (a > b)
+    {
+        if (a > c)
+            printf("Largest = %d", a);
+        else
+            printf("Largest = %d", c);
+    }
+    else
+    {
+        if (b > c)
+            printf("Largest = %d", b);
+        else
+            printf("Largest = %d", c);
+    }
+
+    return 0;
+}
+Output:
+
+Enter three numbers: 10 25 15
+Largest = 25
+
+
+Q2. Check whether character is small letter, capital letter, digit or special symbol.
+Program:
+
+#include <stdio.h>
+
+int main()
+{
+    char ch;
+
+    printf("Enter a character: ");
+    scanf("%c", &ch);
+
+    if (ch >= 'a' && ch <= 'z')
+        printf("Small letter");
+    else if (ch >= 'A' && ch <= 'Z')
+        printf("Capital letter");
+    else if (ch >= '0' && ch <= '9')
+        printf("Digit");
+    else
+        printf("Special symbol");
+
+    return 0;
+}
+Output:
+
+Enter a character: A
+Capital letter
+
+
+Q3. Display grade according to marks.
+Program:
+
+#include <stdio.h>
+
+int main()
+{
+    int marks;
+
+    printf("Enter marks: ");
+    scanf("%d", &marks);
+
+    if (marks >= 80 && marks <= 100)
+        printf("Distinction");
+    else if (marks >= 60 && marks <= 79)
+        printf("First Class");
+    else if (marks >= 35 && marks <= 59)
+        printf("Second Class");
+    else if (marks >= 0 && marks <= 34)
+        printf("Fail");
+    else
+        printf("Invalid Marks");
+
+    return 0;
+}
+Output:
+
+Enter marks: 85
+Distinction
+
+
+Q4. Check whether student is pass or fail using if.
+Program:
+
+#include <stdio.h>
+
+int main()
+{
+    int marks;
+
+    printf("Enter marks: ");
+    scanf("%d", &marks);
+
+    if (marks >= 35)
+        printf("Student is Pass");
+    else
+        printf("Student is Fail");
+
+    return 0;
+}
+Output:
+
+Enter marks: 60
+Student is Pass
+
+
+Q5. Find sum of first N odd numbers.
+Program:
+
+#include <stdio.h>
+
+int main()
+{
+    int n, i, sum = 0;
+
+    printf("Enter N: ");
+    scanf("%d", &n);
+
+    for (i = 1; i <= n; i++)
+    {
+        sum = sum + (2 * i - 1);
+    }
+
+    printf("Sum = %d", sum);
+
+    return 0;
+}
+Output:
+
+Enter N: 5
+Sum = 25
+
+
+Q6. Find factorial using while loop.
+Program:
+
+#include <stdio.h>
+
+int main()
+{
+    int n, i = 1;
+    long long fact = 1;
+
+    printf("Enter a number: ");
+    scanf("%d", &n);
+
+    while (i <= n)
+    {
+        fact = fact * i;
+        i++;
+    }
+
+    printf("Factorial = %lld", fact);
+
+    return 0;
+}
+Output:
+
+Enter a number: 5
+Factorial = 120
+
+
+Q7. Reverse digits of a number using do-while loop.
+Program:
+
+#include <stdio.h>
+
+int main()
+{
+    int n, rem, rev = 0;
+
+    printf("Enter a number: ");
+    scanf("%d", &n);
+
+    do
+    {
+        rem = n % 10;
+        rev = rev * 10 + rem;
+        n = n / 10;
+    }
+    while (n != 0);
+
+    printf("Reverse = %d", rev);
+
+    return 0;
+}
+Output:
+
+Enter a number: 1234
+Reverse = 4321
+
+
+Q8. Reverse digits of a number using for loop.
+Program:
+
+#include <stdio.h>
+
+int main()
+{
+    int n, rem, rev = 0;
+
+    printf("Enter a number: ");
+    scanf("%d", &n);
+
+    for (; n != 0; n = n / 10)
+    {
+        rem = n % 10;
+        rev = rev * 10 + rem;
+    }
+
+    printf("Reverse = %d", rev);
+
+    return 0;
+}
+Output:
+
+Enter a number: 1234
+Reverse = 4321
+
+
+Q9. Demonstrate use of Switch-Break statement.
+Program:
+
+#include <stdio.h>
+
+int main()
+{
+    int n;
+
+    printf("Enter a number (1-3): ");
+    scanf("%d", &n);
+
+    switch (n)
+    {
+        case 1:
+            printf("One");
+            break;
+
+        case 2:
+            printf("Two");
+            break;
+
+        case 3:
+            printf("Three");
+            break;
+
+        default:
+            printf("Invalid Number");
+    }
+
+    return 0;
+}
+Output:
+
+Enter a number (1-3): 2
+Two
+
+
+Q10. Find numbers divisible by 5 and 7 between 1 to 100.
+Program:
+
+#include <stdio.h>
+
+int main()
+{
+    int i;
+
+    printf("Numbers divisible by 5 and 7:\n");
+
+    for (i = 1; i <= 100; i++)
+    {
+        if (i % 5 == 0 && i % 7 == 0)
+            printf("%d ", i);
+    }
+
+    return 0;
+}
+Output:
+
+Numbers divisible by 5 and 7:
+35 70
+
+
+Q11. Check for Armstrong number.
+Program:
+
+#include <stdio.h>
+
+int main()
+{
+    int n, temp, rem, sum = 0;
+
+    printf("Enter a number: ");
+    scanf("%d", &n);
+
+    temp = n;
+
+    while (temp != 0)
+    {
+        rem = temp % 10;
+        sum = sum + rem * rem * rem;
+        temp = temp / 10;
+    }
+
+    if (sum == n)
+        printf("Armstrong Number");
+    else
+        printf("Not an Armstrong Number");
+
+    return 0;
+}
+Output:
+
+Enter a number: 153
+Armstrong Number
+
+
+Q12. Print series 1! + 2! + 3! + 4! + ... + n!
+Program:
+
+#include <stdio.h>
+
+int main()
+{
+    int n, i, j;
+    long long fact = 1, sum = 0;
+
+    printf("Enter N: ");
+    scanf("%d", &n);
+
+    for (i = 1; i <= n; i++)
+    {
+        fact = 1;
+
+        for (j = 1; j <= i; j++)
+        {
+            fact = fact * j;
+        }
+
+        sum = sum + fact;
+    }
+
+    printf("Sum = %lld", sum);
+
+    return 0;
+}
+Output:
+
+Enter N: 4
+Sum = 33
+
+
+Q13. Print following patterns using for loop.
+(a)
+
+Program:
+
+#include <stdio.h>
+
+int main()
+{
+    int i, j;
+
+    for (i = 1; i <= 4; i++)
+    {
+        for (j = 1; j <= i; j++)
+        {
+            printf("%d", j);
+        }
+
+        printf("\n");
+    }
+
+    return 0;
+}
+Output:
+
+1
+12
+123
+1234
+
+(b)
+
+Program:
+
+#include <stdio.h>
+
+int main()
+{
+    int i, j;
+
+    for (i = 1; i <= 4; i++)
+    {
+        for (j = 1; j <= i; j++)
+        {
+            printf("*");
+        }
+
+        printf("\n");
+    }
+
+    return 0;
+}
+Output:
+
+*
+**
+***
+****
+
+
+Q14. Print following patterns using for loop.
+(a)
+
+Program:
+
+#include <stdio.h>
+
+int main()
+{
+    int i, j;
+
+    for (i = 3; i >= 1; i--)
+    {
+        for (j = i; j >= 1; j--)
+        {
+            printf("%d", j);
+        }
+
+        printf("\n");
+    }
+
+    return 0;
+}
+Output:
+
+321
+21
+1
+
+(b)
+
+Program:
+
+#include <stdio.h>
+
+int main()
+{
+    int i, j;
+
+    for (i = 3; i >= 1; i--)
+    {
+        for (j = i; j >= 1; j--)
+        {
+            printf("%d", j);
+        }
+
+        printf("\n");
+    }
+
+    return 0;
+}
+Output:
+
+321
+21
+1
